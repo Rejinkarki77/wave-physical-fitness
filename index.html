@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wave Physical Fitness — Gathaghar, Bhaktapur (Demo)</title>
+<meta name="description" content="Demo website concept for Wave Physical Fitness, Madhyapur Thimi-3, Gathaghar, Bhaktapur. Commit to Fit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05080f;--bg2:#0a111f;--ink:#eaf1ff;--mute:#8d9bb8;--blue:#2b6bff;--cyan:#3de2ff;--hot:#ff4a3d;--line:rgba(120,160,255,.16)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;backdrop-filter:blur(14px);background:rgba(5,8,15,.6);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Anton;font-size:22px;letter-spacing:.06em}.logo b{color:var(--cyan);font-weight:400}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14px;font-weight:500}
+nav ul a{color:var(--mute);transition:.2s}nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;font-weight:700;font-size:15px;background:linear-gradient(135deg,var(--blue),#6a3dff);box-shadow:0 8px 30px rgba(43,107,255,.4);transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.ghost{background:none;border:1px solid var(--line);box-shadow:none}
+@media(max-width:760px){nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;padding:110px 0 70px;
+  background:radial-gradient(900px 500px at 70% 20%,rgba(43,107,255,.28),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(255,74,61,.14),transparent 60%),var(--bg)}
+.waves{position:absolute;inset:auto 0 0;height:46%;opacity:.55;pointer-events:none}
+.waves path{fill:none;stroke:var(--cyan);stroke-width:1.5;animation:drift 9s ease-in-out infinite alternate}
+.waves path:nth-child(2){stroke:var(--blue);animation-duration:12s;animation-delay:-3s}
+.waves path:nth-child(3){stroke:var(--hot);opacity:.6;animation-duration:15s;animation-delay:-6s}
+@keyframes drift{to{transform:translateX(-120px) translateY(14px)}}
+.hero-in{position:relative;text-align:center;perspective:1100px}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin-bottom:46px}
+.stage{transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+.word{display:flex;justify-content:center;transform-style:preserve-3d;font-family:Anton;text-transform:uppercase;line-height:.92}
+.word.a{font-size:clamp(84px,19vw,260px)}
+.word.b{font-size:clamp(46px,10.4vw,142px);letter-spacing:.06em;margin-top:.04em}
+.word span{display:inline-block;transform-style:preserve-3d;color:#fff;
+  animation:wave 3.6s cubic-bezier(.45,.05,.55,.95) infinite alternate;animation-delay:calc(var(--i)*-.22s);
+  text-shadow:1px 1px 0 #9fc2ff,2px 2px 0 #7aa6ff,3px 3px 0 #5a8cff,4px 4px 0 #3f74ff,5px 5px 0 #2b5fe6,6px 6px 0 #234fc4,7px 7px 0 #1b3f9e,8px 8px 0 #143078,9px 9px 0 #0e2354,10px 10px 18px rgba(0,0,0,.7)}
+.word.b span{animation-name:wave2;color:var(--cyan);text-shadow:1px 1px 0 #1aa9c4,2px 2px 0 #1790a8,3px 3px 0 #137889,4px 4px 0 #0f5f6d,5px 5px 0 #0b4752,6px 6px 14px rgba(0,0,0,.7)}
+/* each letter surges forward/back in Z, sways in Y and bobs — phase-shifted so it ripples like a wave */
+@keyframes wave{0%{transform:translateZ(-120px) rotateY(-32deg) translateY(10px)}50%{transform:translateZ(40px) rotateY(0) translateY(-22px)}100%{transform:translateZ(140px) rotateY(32deg) translateY(10px)}}
+@keyframes wave2{0%{transform:translateZ(90px) rotateX(18deg) translateY(-8px)}100%{transform:translateZ(-110px) rotateX(-18deg) translateY(10px)}}
+.tag{margin:34px auto 0;max-width:560px;color:var(--mute)}
+.tag q{display:block;color:var(--ink);font:italic 700 22px Manrope;margin-bottom:6px;quotes:none}
+.cta{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:40px;justify-content:center;margin-top:46px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.stats strong{display:block;font:400 34px Anton;color:var(--ink);letter-spacing:.04em}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:16px 0}
+.marq div{display:flex;gap:48px;width:max-content;animation:m 28s linear infinite;font:400 26px Anton;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.marq i{font-style:normal;color:var(--hot)}
+@keyframes m{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.kicker{color:var(--cyan);font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(40px,6vw,76px);margin-bottom:46px}
+h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
+
+/* facilities */
+.fac{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:900px}
+.fac div{padding:30px 22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(43,107,255,.12),rgba(10,17,31,.6));transition:transform .4s,border-color .3s;transform-style:preserve-3d}
+.fac div:hover{transform:rotateY(-10deg) rotateX(6deg) translateZ(18px);border-color:var(--cyan)}
+.fac svg{width:34px;height:34px;stroke:var(--cyan);fill:none;stroke-width:1.6;margin-bottom:16px}
+.fac h3{font-size:24px;margin-bottom:6px}.fac p{color:var(--mute);font-size:14px}
+@media(max-width:900px){.fac{grid-template-columns:repeat(2,1fr)}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:300px 300px;gap:18px;perspective:1200px}
+.gal figure{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);animation:float 6s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-1s);transform-style:preserve-3d;transition:filter .3s}
+.gal figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.08)}
+.gal figcaption{position:absolute;inset:auto 0 0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(5,8,15,.92));font:400 20px Anton;letter-spacing:.06em;text-transform:uppercase}
+@keyframes float{0%{transform:rotateY(-7deg) translateZ(-20px)}100%{transform:rotateY(7deg) translateZ(30px) translateY(-6px)}}
+@media(max-width:900px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:240px}.gal figure:first-child{grid-row:auto;grid-column:span 2}}
+
+/* info */
+.info{display:grid;grid-template-columns:1fr 1.2fr;gap:32px}
+.card{border:1px solid var(--line);border-radius:20px;padding:34px;background:var(--bg2)}
+.card dl{display:grid;gap:22px}
+.card dt{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--cyan)}
+.card dd a{border-bottom:1px solid var(--blue)}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:invert(.92) hue-rotate(185deg) saturate(.8)}
+@media(max-width:900px){.info{grid-template-columns:1fr}}
+.rate{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.rate b{font:400 56px Anton}.stars{color:#ffc542;letter-spacing:3px}.rate small{display:block;color:var(--mute)}
+
+.join{text-align:center;background:radial-gradient(600px 300px at 50% 100%,rgba(43,107,255,.3),transparent 70%)}
+.join h2{margin-bottom:20px}.join p{color:var(--mute);margin-bottom:30px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:13px;text-align:center}
+
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">WAVE<b>.</b>FITNESS</a>
+  <ul><li><a href="#facilities">Facilities</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a class="btn" href="tel:+97716639324">Call 01-6639324</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <svg class="waves" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-200 150 C -50 60, 100 240, 250 150 S 550 60, 700 150 S 1000 240, 1150 150 S 1450 60, 1600 150 S 1900 240, 2050 150"/>
+    <path d="M-200 190 C -50 110, 100 270, 250 190 S 550 110, 700 190 S 1000 270, 1150 190 S 1450 110, 1600 190 S 1900 270, 2050 190"/>
+    <path d="M-200 230 C -50 160, 100 290, 250 230 S 550 160, 700 230 S 1000 290, 1150 230 S 1450 160, 1600 230 S 1900 290, 2050 230"/>
+  </svg>
+  <div class="wrap hero-in">
+    <span class="eyebrow">Gathaghar · Bhaktapur · Nepal</span>
+    <div class="stage" id="stage">
+      <div class="word a" data-split="WAVE" aria-label="Wave"></div>
+      <div class="word b" data-split="FITNESS" aria-hidden="true"></div>
+    </div>
+    <p class="tag"><q>“Commit to Fit”</q>Gym floor, aerobics, cardio, Zumba and dance, with sauna and steam to recover. Everything under one roof on the Araniko Highway side.</p>
+    <div class="cta"><a class="btn" href="tel:+97716639324">Join us — call now</a><a class="btn ghost" href="#visit">Get directions</a></div>
+    <div class="stats"><div><strong>3.8★</strong>Google rating</div><div><strong>78</strong>Reviews</div><div><strong>5 AM</strong>Doors open</div></div>
+  </div>
+</header>
+
+<div class="marq"><div>
+  <span>Gym</span><i>●</i><span>Aerobic</span><i>●</i><span>Cardio</span><i>●</i><span>Zumba</span><i>●</i><span>Dance</span><i>●</i><span>Sauna</span><i>●</i><span>Steam bath</span><i>●</i><span>Shower</span><i>●</i>
+  <span>Gym</span><i>●</i><span>Aerobic</span><i>●</i><span>Cardio</span><i>●</i><span>Zumba</span><i>●</i><span>Dance</span><i>●</i><span>Sauna</span><i>●</i><span>Steam bath</span><i>●</i><span>Shower</span><i>●</i>
+</div></div>
+
+<section id="facilities"><div class="wrap">
+  <p class="kicker rv">What's inside</p>
+  <h2 class="rv">Train. Move. <em>Recover.</em></h2>
+  <div class="fac rv">
+    <div><svg viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg><h3>Gym</h3><p>Benches, plate-loaded and machine stations on a red-matted floor.</p></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6l-4 6M12 13l4 6M6 10l6-1 6 1"/></svg><h3>Aerobic</h3><p>Instructor-led group sessions in the open studio.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Cardio</h3><p>Raise your heart rate and keep it there.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><h3>Zumba &amp; Dance</h3><p>Music-driven classes on a wooden dance floor with mirrors.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z"/></svg><h3>Sauna bath</h3><p>Loosen up after a heavy session.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M5 15c2-3 2-6 0-9M10 15c2-3 2-6 0-9M15 15c2-3 2-6 0-9M4 19h16"/></svg><h3>Steam bath</h3><p>Warm, humid recovery to finish the day.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M6 4a4 4 0 0 1 8 0v2M10 8v0M7 12v2M11 12v2M15 12v2M9 17v2M13 17v2"/></svg><h3>Shower</h3><p>Freshen up before you head back out.</p></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><h3>Trainers</h3><p>Experienced coaches on the floor, per member feedback.</p></div>
+  </div>
+</div></section>
+
+<section id="gallery" style="background:var(--bg2)"><div class="wrap">
+  <p class="kicker rv">The space</p>
+  <h2 class="rv">Real floor. <em>Real sweat.</em></h2>
+  <div class="gal rv">
+    <figure style="--d:0"><img src="img/building.jpg" alt="Wave Physical Fitness building with signage" loading="lazy"><figcaption>Madhyapur Thimi-3</figcaption></figure>
+    <figure style="--d:2"><img src="img/studio.jpg" alt="Dance and aerobic studio with wooden floor" loading="lazy"><figcaption>Zumba studio</figcaption></figure>
+    <figure style="--d:4"><img src="img/floor.jpg" alt="Padded benches on the gym floor" loading="lazy"><figcaption>Gym floor</figcaption></figure>
+    <figure style="--d:1"><img src="img/night.jpg" alt="Night view of the highway from the gym" loading="lazy"><figcaption>Late-night view</figcaption></figure>
+    <figure style="--d:3"><img src="img/stairs.jpg" alt="Stairwell railings" loading="lazy" style="object-position:50% 40%"><figcaption>Up we go</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <p class="kicker rv">Find us</p>
+  <h2 class="rv">Visit <em>Wave</em></h2>
+  <div class="info rv">
+    <div class="card">
+      <div class="rate"><b>3.8</b><div><span class="stars">★★★★☆</span><small>78 Google reviews</small></div></div>
+      <dl>
+        <div><dt>Address</dt><dd>Madhyapur Thimi-3, Gathaghar<br>Bhaktapur 44811, Nepal<br><small style="color:var(--mute)">Plus code M9FG+9HV</small></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+97716639324">+977 1-6639324</a></dd></div>
+        <div><dt>Hours</dt><dd>Opens 5 AM (Sunday listed) — call to confirm the full weekly schedule.</dd></div>
+        <div><dt>Also known as</dt><dd>लहर शारीरिक फिटनेस</dd></div>
+      </dl>
+      <p style="margin-top:28px"><a class="btn" href="https://maps.app.goo.gl/bXVnUCbSnVtiSgBRA" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    </div>
+    <div class="map"><iframe title="Map to Wave Physical Fitness" loading="lazy" src="https://www.google.com/maps?q=27.673499,85.3764225&z=17&output=embed"></iframe></div>
+  </div>
+</div></section>
+
+<section class="join"><div class="wrap">
+  <h2 class="rv">Ride the <em>wave</em></h2>
+  <p class="rv">Walk in, say hi, and get a tour. Call to ask about memberships and timings.</p>
+  <a class="btn rv" href="tel:+97716639324">Call +977 1-6639324</a>
+</div></section>
+
+<footer>Demo website concept for Wave Physical Fitness · Details and photos sourced from the public Google Maps listing · Not the official site</footer>
+
+<script>
+// split title into per-letter spans so each can ripple with its own phase
+document.querySelectorAll('[data-split]').forEach(el=>{
+  [...el.dataset.split].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i);el.appendChild(s)})
+});
+// mouse parallax tilt on the whole title stage
+const st=document.getElementById('stage');
+addEventListener('pointermove',e=>{
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  st.style.transform=`rotateY(${x*18}deg) rotateX(${-y*12}deg)`
+});
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
