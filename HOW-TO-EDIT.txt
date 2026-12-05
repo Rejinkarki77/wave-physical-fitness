@@ -1,0 +1,77 @@
+WAVE FITNESS WEBSITE — quick guide
+
+Pages
+  index.html   Home: logo + "Pain today is strength tomorrow", about and numbers,
+               what we offer, coaching, coaches, membership prices, opening hours
+  gym.html     Plans with filters (type, length, price order)
+  cart.html    Cart: change length, quantity, remove (with undo), send on WhatsApp
+
+Change prices, plans, phone or hours
+  assets/js/data.js   (one file; prices are whole rupees, MRP)
+  The numbers on the home page (days open, hours a day, opening time, number of
+  plans) are worked out from this file, so they update by themselves.
+
+Add your coaches
+  In assets/js/data.js, fill in the "coaches" list, for example:
+    coaches: [
+      { name: 'Coach name', role: { en: 'Head coach', ne: 'मुख्य कोच' }, photo: 'assets/img/coach-1.jpg' }
+    ],
+  Put each photo in assets/img. The "Meet our coaches" section appears on the
+  home page as soon as the list has at least one coach.
+
+Change any wording (English and Nepali)
+  assets/js/i18n.js
+  Words inside <span class="hl">…</span> show in lime green,
+  words inside <span class="dim">…</span> show in grey.
+
+The cart is saved in the visitor's browser, so it survives a refresh.
+No accounts, no server, no database.
+
+Put it online for free
+  Netlify Drop: go to app.netlify.com/drop and drag the whole "wave-fitness"
+  folder onto the page. You can connect your own domain later.
+
+Photos (assets/img)
+  gym-floor.jpg    "Gym floor" card, and the footer
+  svc-zumba.jpg    "Zumba hall" card, and the footer
+  svc-coach.jpg    "Personal training" card
+  trophies.jpg     small photo in the coaching section
+  gym-wide.jpg     big photo in the coaching section, and behind the price panel
+  To use your own photo, save it with the same file name and replace the old one.
+  Square photos work best for the three cards.
+  The changing room has no photo yet.
+
+Logo
+  assets/img/logo.webp is used in the home page hero, the footer and the
+  loading screen. Replace it with a bigger copy of your logo (transparent
+  background) for a sharper look.
+
+Colours
+  At the top of assets/css/style.css:
+    --lime  the green accent (#D9F71A)
+    --bg    the black background (#0C0C0C)
+
+Loading screen (your logo)
+  Shows once per visit. On the home page the logo then flies into the hero.
+  To turn it off, delete the line with class="loader" near the top of
+  index.html, gym.html and cart.html.
+
+Animation
+  assets/js/motion.js   all the movement: smooth scrolling, the headline
+                        rising in, the turning ring of text, the 3D dumbbell
+                        that turns as you scroll, the lime curtain between
+                        pages, the custom cursor and magnetic buttons
+  assets/vendor/        the animation libraries it uses (all free):
+                        GSAP, ScrollTrigger and SplitText (gsap.com) and
+                        Lenis (smooth scrolling, MIT licence)
+  To switch all animation off, delete the five lines that load
+  assets/vendor/... and assets/js/motion.js near the top of each page.
+  The site still works without them: everything simply shows straight away.
+  Visitors who have "reduce motion" on in their phone or computer settings
+  get a calm version with no movement.
+
+3D dumbbell (home page, "Lift. Sweat. Grow.")
+  assets/img/dumbbell/f000.webp ... f047.webp are 48 views of a dumbbell
+  modelled and rendered in Blender, one every 7.5 degrees. Scrolling the
+  section plays them like a flip-book. To change the look, render 48 new
+  frames with the same names and size (960 x 640, transparent background).

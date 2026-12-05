@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your cart — Wave Fitness</title>
+  <meta name="description" content="Review your Wave Fitness plans and send your order on WhatsApp.">
+  <meta name="theme-color" content="#0C0C0C">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>(function(d){var r=d.documentElement;r.classList.add('js');try{if(localStorage.getItem('wave.lang')==='ne'){r.lang='ne';r.classList.add('i18n-wait');}}catch(e){}try{if(!sessionStorage.getItem('wave.intro')){sessionStorage.setItem('wave.intro','1');r.classList.add('intro');}}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion');}catch(e){}try{if(sessionStorage.getItem('wave.curtain')){sessionStorage.removeItem('wave.curtain');if(r.classList.contains('motion'))r.classList.add('curtain-in');}}catch(e){}})(document);</script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <!-- Animation: GSAP + ScrollTrigger + SplitText (gsap.com) and Lenis smooth scroll. The site works without them. -->
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body data-page="cart">
+  <!-- Loading screen with the logo. Shows once per visit. To turn it off, delete this line. -->
+  <div class="loader" aria-hidden="true"><img src="assets/img/logo.webp" width="531" height="528" alt=""><span class="loader__bar"></span></div>
+  <div class="curtain" aria-hidden="true"><span class="curtain__brand"><span class="brand__a">Wave</span> Fitness</span></div>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="Wave Fitness"><span class="brand__a">Wave</span><span class="brand__b">Fitness</span></a>
+      <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+        <a class="nav__link nav__home" href="index.html" data-i18n="nav.home">Home</a>
+        <a class="nav__link nav__opt" href="index.html#about" data-i18n="nav.about">About us</a>
+        <a class="nav__link" href="gym.html" data-i18n="nav.gym">Gym</a>
+        <a class="nav__link nav__opt" href="index.html#visit" data-i18n="nav.contact">Contact</a>
+        <a class="nav__link nav__cart" href="cart.html" aria-current="page"><span data-i18n="nav.cart">Cart</span><span data-cart-count></span></a>
+      </nav>
+      <div class="header__end">
+        <button class="lang" type="button" data-lang-toggle lang="ne">नेपाली</button>
+        <a class="btn header__cta" href="gym.html"><span data-i18n="nav.start">Start training</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Top: one headline, one line, one button (WhatsApp when the cart has plans) -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="hero__word hero__word--page" aria-hidden="true">Wave</div>
+      <div class="wrap page-hero__inner">
+        <p class="eyebrow" data-i18n="cart.eyebrow">Your order</p>
+        <h1 id="page-title" class="display display--page" data-cart-title data-fid="__title" tabindex="-1"><span class="hl">Your</span> cart</h1>
+        <p class="page-hero__line" data-cart-line>Change the length, remove a plan, then send your order on WhatsApp.</p>
+        <a class="btn" href="gym.html" data-cart-cta><span>Choose your plan</span></a>
+      </div>
+    </section>
+
+    <section class="wrap cart" data-cart-body hidden aria-labelledby="page-title">
+      <div class="cart__main">
+        <ul class="lines" data-lines data-fid="__lines" tabindex="-1"></ul>
+        <a class="textlink" href="gym.html"><span data-i18n="cart.continue">Keep browsing plans</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <aside class="summary dots" aria-labelledby="sum-title">
+        <div class="summary__row">
+          <h2 id="sum-title" class="summary__label" data-i18n="cart.total">Total</h2>
+          <span class="summary__label" data-sum-count></span>
+        </div>
+        <p class="summary__total" data-sum-total aria-live="polite"></p>
+        <hr>
+        <div class="field">
+          <label for="order-name"><span data-i18n="cart.name">Your name</span> <span class="opt">(<span data-i18n="cart.optional">optional</span>)</span></label>
+          <input id="order-name" type="text" autocomplete="name" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="order-date"><span data-i18n="cart.date">Start date</span> <span class="opt">(<span data-i18n="cart.optional">optional</span>)</span></label>
+          <input id="order-date" type="date">
+        </div>
+        <a class="btn btn--lime btn--block" href="#" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><span data-i18n="cart.send">Send order on WhatsApp</span></a>
+        <p class="summary__sent" data-sent role="status" hidden></p>
+        <p class="summary__note" data-i18n="cart.note">All prices are MRP. We confirm on WhatsApp and you pay at the gym.</p>
+        <p class="summary__call"><span data-i18n="cart.nowa">No WhatsApp? Call</span> <a href="tel:+97716639324" data-biz="tel"><span data-biz-text="phone">01-6639324</span></a></p>
+      </aside>
+    </section>
+
+    <section class="section more" data-more aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="head-row">
+          <div class="head">
+            <p class="eyebrow" data-i18n="cart.more.eyebrow">More plans</p>
+            <h2 id="more-title" class="h-lg" data-more-title>Add to your training</h2>
+          </div>
+        </div>
+        <div class="plans" data-more-grid></div>
+        <noscript><p data-i18n="noscript">Please turn on JavaScript to use the cart.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__box">
+        <div class="footer__top">
+          <a class="footer__brand" href="index.html" aria-label="Wave Fitness"><img src="assets/img/logo.webp" width="531" height="528" alt="" loading="lazy"><span class="brand"><span class="brand__a">Wave</span><span class="brand__b">Fitness</span></span></a>
+          <div class="footer__contact">
+            <a href="tel:+97716639324" data-biz="tel"><span data-biz-text="phone">01-6639324</span></a>
+            <a href="https://www.tiktok.com/@wave.physical.fit" data-biz="tiktok" target="_blank" rel="noopener"><span data-biz-text="tiktok">@wave.physical.fit</span></a>
+          </div>
+        </div>
+        <div class="footer__mid">
+          <nav class="footer__nav" aria-label="Footer" data-i18n-attr="aria-label:footer.nav">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <a href="index.html#about" data-i18n="nav.about">About us</a>
+            <a href="index.html#services" data-i18n="nav.services">Services</a>
+            <a href="gym.html" data-i18n="nav.gym">Gym</a>
+            <a href="cart.html" aria-current="page" data-i18n="nav.cart">Cart</a>
+            <a href="index.html#visit" data-i18n="nav.contact">Contact</a>
+          </nav>
+          <div class="footer__side">
+            <div class="footer__social">
+              <a href="https://www.tiktok.com/@wave.physical.fit" data-biz="tiktok" target="_blank" rel="noopener">TikTok</a>
+              <a href="https://wa.me/97716639324" data-biz="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+              <a href="https://maps.app.goo.gl/BxS12iwKQA46Q1Lx9" data-biz="maps" target="_blank" rel="noopener" data-i18n="social.maps">Google Maps</a>
+              <a href="tel:+97716639324" data-biz="tel" data-i18n="social.call">Call us</a>
+            </div>
+            <div class="footer__pics">
+              <figure><img src="assets/img/svc-zumba.jpg" width="800" height="800" alt="" loading="lazy" decoding="async"></figure>
+              <figure><img src="assets/img/gym-floor.jpg" width="778" height="932" alt="" loading="lazy" decoding="async"></figure>
+            </div>
+          </div>
+        </div>
+        <div class="footer__ticker" aria-hidden="true"><div class="ticker__track"><ul class="ticker__list"><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.1">Pain</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.2">Strength</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.3">Zumba</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.4">Training</span></li></ul><ul class="ticker__list"><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.1">Pain</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.2">Strength</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.3">Zumba</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.4">Training</span></li></ul></div></div>
+        <div class="footer__base"><p data-i18n="footer.rights">© 2026 Wave Fitness, Bhaktapur. All prices are MRP.</p><p data-i18n="footer.hours">Sunday – Friday, 5 am – 8 pm. Saturday closed.</p></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
