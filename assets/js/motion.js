@@ -285,6 +285,7 @@
       drawn = k;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+      spin.classList.add('has-frames'); // swap the still picture for the turning one
     };
     let started = false;
     const load = () => {
@@ -300,7 +301,10 @@
     };
     draw(OFFSET);
     want = OFFSET;
-    onceIn(spin, 'top bottom+=120%', load);
+    // the 48 frames (about 1.2 MB) wait until the page has finished loading, so they never hold up the first view
+    const afterLoad = () => (window.requestIdleCallback ? requestIdleCallback(() => onceIn(spin, 'top bottom+=120%', load), { timeout: 1500 }) : setTimeout(() => onceIn(spin, 'top bottom+=120%', load), 200));
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad, { once: true });
     const setWords = (p) => words.forEach((w, i) => w.classList.toggle('is-on', p >= [0.02, 0.36, 0.7][i]));
     setWords(0);
     ST.create({

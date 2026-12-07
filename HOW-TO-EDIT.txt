@@ -64,7 +64,7 @@ Colours
     --ink-dark  the dark hero and loading screen
 
 Loading screen (your logo)
-  Plays on every full page load (skipped when the visitor prefers reduced motion). On the home page the logo then flies into the hero.
+  Shows once per visit (skipped when the visitor prefers reduced motion). On the home page the logo then flies into the hero.
   To turn it off, delete the line with class="loader" near the top of
   index.html, gym.html and cart.html.
 
@@ -99,3 +99,17 @@ is in assets/js/motion.js. Styling and alignment are in assets/css/style.css
 under .hero__lift. Adjust the SVG paths and the GSAP rotation / y values there.
 The animation respects prefers-reduced-motion and uses the GSAP files already
 included with this project.
+
+
+SHARING PREVIEW AND GOOGLE
+--------------------------
+assets/img/og-image.jpg (1200 x 630) is the picture WhatsApp, Facebook and others show when
+someone shares the site link. assets/img/apple-touch-icon.png is the icon when the site is
+added to a phone's home screen. The page addresses in the <head> of index.html, gym.html and
+cart.html (canonical, og:url, og:image) and in sitemap.xml point to
+https://rejinkarki77.github.io/wave-physical-fitness/ - if you move to your own domain,
+replace that address in those four files.
+
+The hover videos are only downloaded the first time a visitor hovers a card (or, on phones,
+when the card comes into view), and the 48 dumbbell pictures load after the page has
+finished loading, so the first view stays light and fast.
