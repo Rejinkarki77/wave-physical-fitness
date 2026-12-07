@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 531 360" role="img" aria-labelledby="title desc">
+  <title id="title">Wave Fitness weightlifting mascot</title>
+  <desc id="desc">A muscular mascot performing a barbell overhead press.</desc>
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#dce5ef"/><stop offset="1" stop-color="#8fa4bd"/></linearGradient>
+    <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce6f1"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <!-- This opaque field cleanly replaces the old flexing pose while leaving the original WAVE wordmark below it untouched. -->
+  <path d="M38 70 Q55 43 95 49 L436 49 Q476 43 493 70 L493 352 L38 352Z" fill="#F4F8FC"/>
+  <path d="M82 340 Q68 288 91 236 Q108 204 164 190 L367 190 Q423 204 440 236 Q463 288 449 340Z" fill="#10243b" stroke="#79a9ff" stroke-width="6" stroke-linejoin="round"/>
+  <!-- torso -->
+  <path d="M202 176 Q211 160 265 158 Q319 160 329 176 L355 226 Q344 250 315 261 L297 316 Q265 333 233 316 L215 261 Q186 250 175 226Z" fill="url(#skin)" stroke="#14253b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M224 202 Q245 187 265 197 Q285 187 306 202 L296 233 Q282 246 265 236 Q248 246 234 233Z" fill="#14253b"/>
+  <path d="M224 254 Q245 243 260 254 L255 271 Q239 279 224 268Z M270 254 Q286 243 306 254 L306 268 Q290 279 275 271Z M232 284 Q249 277 261 284 L258 299 L236 299Z M270 284 Q282 277 299 284 L295 299 L273 299Z" fill="#14253b"/>
+  <!-- head -->
+  <path d="M229 91 Q229 65 265 63 Q301 65 301 91 L294 139 Q285 160 265 163 Q245 160 236 139Z" fill="url(#skin)" stroke="#14253b" stroke-width="7"/>
+  <path d="M230 98 Q232 66 265 65 Q295 66 300 96 L288 91 L278 82 L264 91 L247 83Z" fill="#14253b"/>
+  <path d="M244 112 L257 109 M274 109 L287 112 M255 132 Q265 139 275 132" fill="none" stroke="#14253b" stroke-width="5" stroke-linecap="round"/>
+  <!-- left and right upper arms pivot at shoulders -->
+  <g id="left-upper" stroke="#14253b" stroke-width="9" stroke-linejoin="round">
+    <path d="M190 190 Q158 169 142 147 Q128 128 138 111 Q150 96 165 111 L206 153 Q220 166 218 190Z" fill="url(#skin)"/>
+    <path d="M150 133 Q165 128 179 143" fill="none" stroke="#79a9ff" stroke-width="4"/>
+  </g>
+  <g id="right-upper" stroke="#14253b" stroke-width="9" stroke-linejoin="round">
+    <path d="M340 190 Q372 169 388 147 Q402 128 392 111 Q380 96 365 111 L324 153 Q310 166 312 190Z" fill="url(#skin)"/>
+    <path d="M380 133 Q365 128 351 143" fill="none" stroke="#79a9ff" stroke-width="4"/>
+  </g>
+  <!-- forearms rotate from elbows during the press -->
+  <g id="left-forearm" stroke="#14253b" stroke-width="9" stroke-linejoin="round">
+    <path d="M145 119 Q128 101 125 82 Q124 65 139 59 Q154 56 160 72 L178 111 Q182 128 164 137Z" fill="url(#skin)"/>
+    <path d="M134 83 Q147 79 156 92" fill="none" stroke="#79a9ff" stroke-width="4"/>
+  </g>
+  <g id="right-forearm" stroke="#14253b" stroke-width="9" stroke-linejoin="round">
+    <path d="M386 119 Q403 101 406 82 Q407 65 392 59 Q377 56 371 72 L353 111 Q349 128 367 137Z" fill="url(#skin)"/>
+    <path d="M397 83 Q384 79 375 92" fill="none" stroke="#79a9ff" stroke-width="4"/>
+  </g>
+  <!-- barbell moves as one unit; hands stay aligned with the grips -->
+  <g id="lift-bar" stroke="#14253b" stroke-linejoin="round">
+    <rect x="137" y="73" width="257" height="13" rx="6.5" fill="url(#steel)" stroke-width="5"/>
+    <rect x="105" y="52" width="24" height="55" rx="5" fill="url(#steel)" stroke-width="5"/>
+    <rect x="82" y="45" width="19" height="69" rx="5" fill="#79a9ff" stroke-width="5"/>
+    <rect x="402" y="52" width="24" height="55" rx="5" fill="url(#steel)" stroke-width="5"/>
+    <rect x="430" y="45" width="19" height="69" rx="5" fill="#79a9ff" stroke-width="5"/>
+  </g>
+  <path d="M205 180 Q265 163 325 180" fill="none" stroke="#79a9ff" stroke-width="4" opacity=".8"/>
+</svg>

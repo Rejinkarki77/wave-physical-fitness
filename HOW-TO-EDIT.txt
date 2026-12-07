@@ -21,7 +21,7 @@ Add your coaches
 
 Change any wording (English and Nepali)
   assets/js/i18n.js
-  Words inside <span class="hl">…</span> show in lime green,
+  Words inside <span class="hl">…</span> show in blue (orange in the hero),
   words inside <span class="dim">…</span> show in grey.
 
 The cart is saved in the visitor's browser, so it survives a refresh.
@@ -41,25 +41,37 @@ Photos (assets/img)
   Square photos work best for the three cards.
   The changing room has no photo yet.
 
+Hover videos (assets/video)
+  gym-floor.mp4, zumba.mp4, personal-training.mp4 play, without sound, when a visitor
+  hovers a card in "Everything you need to get stronger". On phones the card that is
+  on screen plays. To change one, replace the file with a short (about 10 s), small
+  (under 1 MB) MP4 with the same name. Logic: assets/js/hover-video.js.
+
 Logo
-  assets/img/logo.webp is used in the home page hero, the footer and the
-  loading screen. Replace it with a bigger copy of your logo (transparent
-  background) for a sharper look.
+  assets/img/logo.webp (transparent background) is used in the home page hero, the
+  footer and the loading screen. The hero press animation (assets/js/mascot.js) is
+  cut from this exact artwork, so if you replace it, the animation needs re-cutting;
+  to switch the animation off, delete the <svg class="hero__rig"> block in index.html.
+  assets/img/logo-new-black.webp is the 1080 px version with a black background
+  (not used on the site).
 
 Colours
   At the top of assets/css/style.css:
-    --lime  the green accent (#D9F71A)
-    --bg    the black background (#0C0C0C)
+    --bg / --bg-2 / --bg-3  the off-white page and its card shades
+    --blue    brand colour (headings, main buttons)
+    --green   actions, prices, active states
+    --orange  highlights and hover
+    --ink-dark  the dark hero and loading screen
 
 Loading screen (your logo)
-  Shows once per visit. On the home page the logo then flies into the hero.
+  Plays on every full page load (skipped when the visitor prefers reduced motion). On the home page the logo then flies into the hero.
   To turn it off, delete the line with class="loader" near the top of
   index.html, gym.html and cart.html.
 
 Animation
   assets/js/motion.js   all the movement: smooth scrolling, the headline
                         rising in, the turning ring of text, the 3D dumbbell
-                        that turns as you scroll, the lime curtain between
+                        that turns as you scroll, the blue curtain between
                         pages, the custom cursor and magnetic buttons
   assets/vendor/        the animation libraries it uses (all free):
                         GSAP, ScrollTrigger and SplitText (gsap.com) and
@@ -75,3 +87,15 @@ Animation
   modelled and rendered in Blender, one every 7.5 degrees. Scrolling the
   section plays them like a flip-book. To change the look, render 48 new
   frames with the same names and size (960 x 640, transparent background).
+
+
+HERO MASCOT OVERHEAD-PRESS ANIMATION
+------------------------------------
+The homepage hero now layers an inline SVG mascot over the existing logo image.
+The original logo image remains in place for its WAVE / Physical Fitness wordmark.
+The SVG is in index.html inside .hero__art; its animated parts are #left-upper,
+#right-upper, #left-forearm, #right-forearm and #lift-bar. The GSAP press cycle
+is in assets/js/motion.js. Styling and alignment are in assets/css/style.css
+under .hero__lift. Adjust the SVG paths and the GSAP rotation / y values there.
+The animation respects prefers-reduced-motion and uses the GSAP files already
+included with this project.

@@ -297,7 +297,7 @@
     const now = nepalNow();
     const isOpenDay = (d) => (B.closedDays || []).indexOf(d) === -1;
     if (list) {
-      list.innerHTML = [0, 1, 2, 3, 4, 5, 6].map((d) => `<li${d === now.day ? ' class="is-today" aria-current="date"' : ''}><span>${esc(t('day.' + d))}</span><span>${esc(isOpenDay(d) ? `${clock(B.opens)} – ${clock(B.closes)}` : t('hours.closed'))}</span></li>`).join('');
+      list.innerHTML = [0, 1, 2, 3, 4, 5, 6].map((d) => `<li${d === now.day ? ' class="is-today" aria-current="date"' : ''}><span>${esc(t('day.' + d))}${d === now.day ? `<span class="hours__tag">${esc(t('hours.today'))}</span>` : ''}</span><span>${esc(isOpenDay(d) ? `${clock(B.opens)} – ${clock(B.closes)}` : t('hours.closed'))}</span></li>`).join('');
     }
     if (status) {
       let text = '';
@@ -467,7 +467,7 @@
       const list = (D.coaches || []).filter((c) => c && c.name);
       team.hidden = list.length === 0;
       teamGrid.innerHTML = list.map((c, i) => `<article class="coach-card">
-        <div class="coach-card__head"><div><h3 class="h-md">${esc(pick(c.name))}</h3>${c.role ? `<p class="coach-card__role">${esc(pick(c.role))}</p>` : ''}</div><span class="sq sq--${(i % 3) + 1}" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="coach-card__head"><div><h3 class="h-md">${esc(pick(c.name))}</h3>${c.role ? `<p class="coach-card__role">${esc(pick(c.role))}</p>` : ''}</div></div>
         ${c.photo ? `<div class="coach-card__img"><img src="${esc(c.photo)}" alt="${esc(pick(c.name))}" loading="lazy" decoding="async"></div>` : ''}
       </article>`).join('');
     };
@@ -721,16 +721,22 @@
   // loading screen: keep the logo up for at least ~1.1 s, then fade into the page
   // (with animation on, motion.js flies the logo into the hero instead of fading)
   if (root.classList.contains('intro')) {
+    let leaving = false;
     const finish = () => root.classList.remove('intro', 'intro-out');
-    const hide = () => setTimeout(() => {
-      document.dispatchEvent(new CustomEvent('wave:start'));
-      const m = window.WAVE_MOTION;
-      if (m && m.leaveLoader && m.leaveLoader(finish)) return;
-      root.classList.add('intro-out');
-      setTimeout(finish, 480);
-    }, Math.max(0, 1100 - performance.now()));
+    const hide = () => {
+      if (leaving) return;
+      leaving = true;
+      setTimeout(() => {
+        document.dispatchEvent(new CustomEvent('wave:start'));
+        const m = window.WAVE_MOTION;
+        if (m && m.leaveLoader && m.leaveLoader(finish)) return;
+        root.classList.add('intro-out');
+        setTimeout(finish, 480);
+      }, Math.max(0, 1100 - performance.now()));
+    };
     if (document.readyState === 'complete') hide();
     else window.addEventListener('load', hide, { once: true });
+    setTimeout(hide, 3000); // a slow asset must not keep the loader up
   }
   setInterval(renderHours, 60000);
 

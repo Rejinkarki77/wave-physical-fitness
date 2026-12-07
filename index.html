@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wave Fitness — Gym &amp; Zumba in Bhaktapur</title>
   <meta name="description" content="Wave Fitness in Bhaktapur: a fitness and muscle-growth gym with expert coaches, a Zumba hall, a changing room and all the equipment you need.">
-  <meta name="theme-color" content="#0C0C0C">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wave Fitness — Bhaktapur">
   <meta property="og:description" content="Pain today is strength tomorrow. Gym, Zumba and personal training in Bhaktapur.">
@@ -14,7 +14,29 @@
   <link rel="preload" href="assets/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>(function(d){var r=d.documentElement;r.classList.add('js');try{if(localStorage.getItem('wave.lang')==='ne'){r.lang='ne';r.classList.add('i18n-wait');}}catch(e){}try{if(!sessionStorage.getItem('wave.intro')){sessionStorage.setItem('wave.intro','1');r.classList.add('intro');}}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion');}catch(e){}try{if(sessionStorage.getItem('wave.curtain')){sessionStorage.removeItem('wave.curtain');if(r.classList.contains('motion'))r.classList.add('curtain-in');}}catch(e){}})(document);</script>
+  <script>
+    (function (doc) {
+      var root = doc.documentElement;
+      var reduceMotion = false;
+      var arrivedByCurtain = false;
+      root.classList.add('js');
+      try {
+        if (localStorage.getItem('wave.lang') === 'ne') {
+          root.lang = 'ne';
+          root.classList.add('i18n-wait');
+        }
+      } catch (e) {}
+      try { reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      try {
+        arrivedByCurtain = !!sessionStorage.getItem('wave.curtain');
+        sessionStorage.removeItem('wave.curtain');
+      } catch (e) {}
+      if (reduceMotion) return;
+      root.classList.add('motion');
+      // The loader plays on every full load; moving between pages uses the curtain instead.
+      root.classList.add(arrivedByCurtain ? 'curtain-in' : 'intro');
+    })(document);
+  </script>
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/app.js" defer></script>
@@ -24,6 +46,8 @@
   <script src="assets/vendor/SplitText.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/hover-video.js" defer></script>
+  <script src="assets/js/mascot.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,7 +76,7 @@
   </script>
 </head>
 <body data-page="home">
-  <!-- Loading screen with the logo. Shows once per visit. To turn it off, delete this line. -->
+  <!-- Loading screen with the logo. Plays on every full page load. -->
   <div class="loader" aria-hidden="true"><img src="assets/img/logo.webp" width="531" height="528" alt=""><span class="loader__bar"></span></div>
   <div class="curtain" aria-hidden="true"><span class="curtain__brand"><span class="brand__a">Wave</span> Fitness</span></div>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -90,11 +114,21 @@
           <div class="hero__glow" aria-hidden="true"></div>
           <svg class="hero__ring" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><defs><path id="ring-path" d="M300 300m-262 0a262 262 0 1 1 524 0a262 262 0 1 1-524 0"/></defs><text><textPath href="#ring-path" textLength="1640" lengthAdjust="spacing" data-i18n="hero.ring">Pain today • Strength tomorrow • Wave Fitness • Bhaktapur • Pain today • Strength tomorrow • Wave Fitness • Bhaktapur •</textPath></text></svg>
           <img class="hero__logo" src="assets/img/logo.webp" width="531" height="528" alt="Wave Physical Fitness" fetchpriority="high">
+          <svg class="hero__rig" viewBox="0 0 531 528" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="rig-steel" x2="0" y2="1"><stop offset="0" stop-color="#fafafa"/><stop offset=".5" stop-color="#bfc3c8"/><stop offset="1" stop-color="#6d737b"/></linearGradient></defs>
+            <g id="rig-base"><image href="assets/img/mascot/base.webp" x="78" y="132" width="353" height="378"/><image href="assets/img/mascot/under.webp" x="137" y="150" width="236" height="97"/></g>
+            <g id="rig-torso"><image href="assets/img/mascot/torso.webp" x="163" y="149" width="202" height="199"/></g>
+            <g id="rig-head"><image href="assets/img/mascot/head.webp" x="211" y="84" width="105" height="106"/></g>
+            <g id="rig-upperL"><image href="assets/img/mascot/upperL.webp" x="85" y="149" width="93" height="98"/></g><g id="rig-upperR"><image href="assets/img/mascot/upperR.webp" x="332" y="149" width="93" height="98"/></g>
+            <g id="rig-forearmL"><image href="assets/img/mascot/forearmL.webp" x="60" y="78" width="142" height="128"/></g><g id="rig-forearmR"><image href="assets/img/mascot/forearmR.webp" x="314" y="78" width="138" height="128"/></g>
+            <g id="rig-bar"><rect id="rig-shaft" x="112" y="396" width="300" height="12" rx="6" fill="url(#rig-steel)" stroke="#0b0f1a" stroke-width="3" opacity="0"/><image href="assets/img/mascot/plateL.webp" x="6" y="329" width="132" height="151"/><image href="assets/img/mascot/plateR.webp" x="394" y="329" width="110" height="151"/></g>
+            <g id="rig-handL"><image href="assets/img/mascot/handL.webp" x="115" y="84" width="65" height="53"/></g><g id="rig-handR"><image href="assets/img/mascot/handR.webp" x="329" y="84" width="66" height="53"/></g>
+          </svg>
           <span class="hero__shadow" aria-hidden="true"></span>
         </div>
         <h1 id="hero-title" class="display hero__title" data-i18n-html="home.hero.title"><span class="hl">Pain today is</span> strength tomorrow</h1>
         <div class="hero__cta" data-anim>
-          <a class="btn btn--lime" href="#plans"><span data-i18n="cta.view">View membership</span></a>
+          <a class="btn btn--green" href="#plans"><span data-i18n="cta.view">View membership</span></a>
           <a class="btn" href="gym.html"><span data-i18n="cta.choose">Choose your plan</span></a>
         </div>
       </div>
@@ -111,11 +145,10 @@
           <p class="eyebrow" data-i18n="spin.eyebrow">Every rep counts</p>
           <h2 id="spin-title" class="spin__words"><span class="spin__word" data-i18n="spin.1">Lift.</span> <span class="spin__word" data-i18n="spin.2">Sweat.</span> <span class="spin__word" data-i18n="spin.3">Grow.</span></h2>
           <p class="lead" data-i18n="spin.text">All the equipment you need, coaches who guide every rep, and doors that open at 5 am, six days a week.</p>
-          <a class="btn btn--lime" href="#plans"><span data-i18n="cta.view">View membership</span></a>
+          <a class="btn btn--green" href="#plans"><span data-i18n="cta.view">View membership</span></a>
         </div>
         <div class="spin__stage">
-          <div class="spin__glow" aria-hidden="true"></div>
-          <img class="spin__img" src="assets/img/dumbbell/f006.webp" width="960" height="640" loading="lazy" decoding="async" alt="A black Wave Fitness dumbbell with lime rings, shown in 3D" data-i18n-attr="alt:spin.alt" data-spin-img>
+          <img class="spin__img" src="assets/img/dumbbell/f006.webp" width="960" height="640" loading="lazy" decoding="async" alt="A black Wave Fitness dumbbell with green rings, shown in 3D" data-i18n-attr="alt:spin.alt" data-spin-img>
           <canvas class="spin__canvas" width="960" height="640" aria-hidden="true" data-spin-canvas></canvas>
           <p class="spin__deg" aria-hidden="true"><span data-spin-deg>000</span>°</p>
         </div>
@@ -125,30 +158,32 @@
     <!-- About + numbers -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap about">
-        <div class="stat stat--a dots reveal" data-stat="days">
-          <p class="stat__label" data-i18n="stat.days">Days open a week</p>
-          <p class="stat__num"><span data-count>6</span><span class="stat__suf" data-suf>/7</span></p>
-        </div>
         <div class="about__intro">
           <p class="eyebrow reveal" data-i18n="about.eyebrow">About us</p>
           <h2 id="about-title" class="h-lg reveal" data-i18n-html="about.title"><span class="hl">Train harder,</span> grow stronger</h2>
-          <p class="lead reveal" data-i18n="about.text">Wave Fitness is Bhaktapur’s gym for fitness and muscle growth.</p>
+          <p class="lead reveal" data-i18n="about.text">Wave Fitness is Bhaktapur’s gym for fitness and muscle growth. Our coaches guide every member, and you get all the equipment, a Zumba hall and a changing room under one roof.</p>
         </div>
-        <div class="stat stat--b stat--lime reveal" data-stat="hours">
-          <p class="stat__label" data-i18n="stat.hours">Hours open daily</p>
-          <p class="stat__num"><span data-count>15</span><span class="stat__suf" data-suf>H</span></p>
-        </div>
-        <div class="stat stat--c dots reveal" data-stat="opens">
-          <p class="stat__label" data-i18n="stat.opens">Doors open at</p>
-          <p class="stat__num"><span data-count>5</span><span class="stat__suf" data-suf>AM</span></p>
-        </div>
-        <div class="stat stat--d dots reveal" data-stat="plans">
-          <p class="stat__label" data-i18n="stat.plans">Ways to train</p>
-          <p class="stat__num"><span data-count>4</span><span class="stat__suf" data-suf></span></p>
+        <div class="stats">
+          <div class="stat reveal" data-stat="days">
+            <p class="stat__num"><span data-count>6</span><span class="stat__suf" data-suf>/7</span></p>
+            <p class="stat__label" data-i18n="stat.days">Days open a week</p>
+          </div>
+          <div class="stat reveal d1" data-stat="hours">
+            <p class="stat__num"><span data-count>15</span><span class="stat__suf" data-suf>H</span></p>
+            <p class="stat__label" data-i18n="stat.hours">Hours open daily</p>
+          </div>
+          <div class="stat reveal d2" data-stat="opens">
+            <p class="stat__num"><span data-count>5</span><span class="stat__suf" data-suf>AM</span></p>
+            <p class="stat__label" data-i18n="stat.opens">Doors open at</p>
+          </div>
+          <div class="stat reveal d3" data-stat="plans">
+            <p class="stat__num"><span data-count>4</span><span class="stat__suf" data-suf></span></p>
+            <p class="stat__label" data-i18n="stat.plans">Ways to train</p>
+          </div>
         </div>
         <div class="about__mission reveal">
           <h3 class="h-md" data-i18n="about.mission.title">Our promise</h3>
-          <p data-i18n="about.mission.text">Training made simple, safe and steady for everyone.</p>
+          <p data-i18n="about.mission.text">Make training simple, safe and steady for everyone, from your first day to your strongest.</p>
           <a class="btn" href="gym.html"><span data-i18n="about.mission.cta">Explore plans</span></a>
         </div>
       </div>
@@ -166,16 +201,16 @@
         </div>
         <div class="svc-grid">
           <a class="svc reveal" href="gym.html?type=gym">
-            <div class="svc__head"><h3 class="h-md" data-i18n="svc.floor">Gym floor</h3><span class="sq sq--1" aria-hidden="true"><i></i><i></i><i></i></span></div>
-            <div class="svc__img"><img src="assets/img/gym-floor.jpg" width="778" height="932" loading="lazy" decoding="async" alt="Dumbbells and weight racks on the gym floor" data-i18n-attr="alt:img.floor"></div>
+            <div class="svc__head"><h3 class="h-md" data-i18n="svc.floor">Gym floor</h3></div>
+            <div class="svc__img"><img src="assets/img/gym-floor.jpg" width="778" height="932" loading="lazy" decoding="async" alt="Dumbbells and weight racks on the gym floor" data-i18n-attr="alt:img.floor"><video class="svc__vid" src="assets/video/gym-floor.mp4" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
           </a>
           <a class="svc reveal d1" href="gym.html?type=zumba">
-            <div class="svc__head"><h3 class="h-md" data-i18n="svc.zumba">Zumba hall</h3><span class="sq sq--2" aria-hidden="true"><i></i><i></i><i></i></span></div>
-            <div class="svc__img"><img src="assets/img/svc-zumba.jpg" width="800" height="800" loading="lazy" decoding="async" alt="The Zumba hall with its wooden floor and dance posters" data-i18n-attr="alt:img.zumba"></div>
+            <div class="svc__head"><h3 class="h-md" data-i18n="svc.zumba">Zumba hall</h3></div>
+            <div class="svc__img"><img src="assets/img/svc-zumba.jpg" width="800" height="800" loading="lazy" decoding="async" alt="The Zumba hall with its wooden floor and dance posters" data-i18n-attr="alt:img.zumba"><video class="svc__vid" src="assets/video/zumba.mp4" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
           </a>
           <a class="svc reveal d2" href="gym.html?type=pt">
-            <div class="svc__head"><h3 class="h-md" data-i18n="svc.pt">Personal training</h3><span class="sq sq--3" aria-hidden="true"><i></i><i></i><i></i></span></div>
-            <div class="svc__img"><img src="assets/img/svc-coach.jpg" width="800" height="800" loading="lazy" decoding="async" alt="A shelf with a poster that reads: Pain today is strength tomorrow" data-i18n-attr="alt:img.coach"></div>
+            <div class="svc__head"><h3 class="h-md" data-i18n="svc.pt">Personal training</h3></div>
+            <div class="svc__img"><img src="assets/img/svc-coach.jpg" width="800" height="800" loading="lazy" decoding="async" alt="A shelf with a poster that reads: Pain today is strength tomorrow" data-i18n-attr="alt:img.coach"><video class="svc__vid" src="assets/video/personal-training.mp4" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
           </a>
         </div>
       </div>
@@ -218,7 +253,7 @@
         </div>
         <div class="pricing">
           <div class="prices" role="group" aria-label="Plans" data-i18n-attr="aria-label:price.plans" data-price-rows></div>
-          <div class="panel dots" data-price-panel>
+          <div class="panel" data-price-panel>
             <div class="panel__img" aria-hidden="true"><img src="assets/img/gym-wide.jpg" width="900" height="1125" alt="" loading="lazy" decoding="async"></div>
             <div class="panel__body">
               <h3 class="h-md" data-i18n="price.get">What you get:</h3>
@@ -227,7 +262,7 @@
             </div>
             <div class="panel__foot">
               <p class="panel__price"><span class="amount" data-panel-amount></span><span class="per" data-panel-per></span></p>
-              <button type="button" class="btn btn--lime" data-panel-add><span data-i18n="plan.add">Add to cart</span></button>
+              <button type="button" class="btn btn--green" data-panel-add><span data-i18n="plan.add">Add to cart</span></button>
             </div>
           </div>
         </div>
@@ -245,7 +280,7 @@
           <ul class="hours reveal" data-hours aria-label="Opening hours" data-i18n-attr="aria-label:hours.label"></ul>
         </div>
         <div class="visit__place reveal d1">
-          <div class="map dots">
+          <div class="map">
             <iframe src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s27.673499,85.3764225!6i16" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map showing Wave Fitness in Gatthaghar, Bhaktapur" data-i18n-attr="title:visit.mapTitle"></iframe>
           </div>
           <p class="visit__addr" data-i18n="visit.address">Gatthaghar, Madhyapur Thimi, Bhaktapur</p>
@@ -275,39 +310,38 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer__box">
-        <div class="footer__top">
+      <div class="footer__grid">
+        <div>
           <a class="footer__brand" href="index.html" aria-label="Wave Fitness"><img src="assets/img/logo.webp" width="531" height="528" alt="" loading="lazy"><span class="brand"><span class="brand__a">Wave</span><span class="brand__b">Fitness</span></span></a>
-          <div class="footer__contact">
-            <a href="tel:+97716639324" data-biz="tel"><span data-biz-text="phone">01-6639324</span></a>
-            <a href="https://www.tiktok.com/@wave.physical.fit" data-biz="tiktok" target="_blank" rel="noopener"><span data-biz-text="tiktok">@wave.physical.fit</span></a>
-          </div>
+          <p class="footer__text" data-i18n="footer.about">A gym and Zumba hall in Gatthaghar, Bhaktapur, with coaches on the floor and a changing room.</p>
         </div>
-        <div class="footer__mid">
-          <nav class="footer__nav" aria-label="Footer" data-i18n-attr="aria-label:footer.nav">
+        <nav aria-label="Footer" data-i18n-attr="aria-label:footer.nav">
+          <h2 class="footer__title" data-i18n="footer.pages">Pages</h2>
+          <div class="footer__list">
             <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
             <a href="#about" data-i18n="nav.about">About us</a>
             <a href="#services" data-i18n="nav.services">Services</a>
             <a href="gym.html" data-i18n="nav.gym">Gym</a>
             <a href="cart.html" data-i18n="nav.cart">Cart</a>
             <a href="#visit" data-i18n="nav.contact">Contact</a>
-          </nav>
-          <div class="footer__side">
-            <div class="footer__social">
-              <a href="https://www.tiktok.com/@wave.physical.fit" data-biz="tiktok" target="_blank" rel="noopener">TikTok</a>
-              <a href="https://wa.me/97716639324" data-biz="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-              <a href="https://maps.app.goo.gl/BxS12iwKQA46Q1Lx9" data-biz="maps" target="_blank" rel="noopener" data-i18n="social.maps">Google Maps</a>
-              <a href="tel:+97716639324" data-biz="tel" data-i18n="social.call">Call us</a>
-            </div>
-            <div class="footer__pics">
-              <figure><img src="assets/img/svc-zumba.jpg" width="800" height="800" alt="" loading="lazy" decoding="async"></figure>
-              <figure><img src="assets/img/gym-floor.jpg" width="778" height="932" alt="" loading="lazy" decoding="async"></figure>
-            </div>
           </div>
+        </nav>
+        <div>
+          <h2 class="footer__title" data-i18n="nav.contact">Contact</h2>
+          <ul class="footer__list">
+            <li><a href="tel:+97716639324" data-biz="tel"><span data-biz-text="phone">01-6639324</span></a></li>
+            <li><a href="https://wa.me/97716639324" data-biz="whatsapp" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.tiktok.com/@wave.physical.fit" data-biz="tiktok" target="_blank" rel="noopener">TikTok</a></li>
+            <li><address data-i18n="visit.address">Gatthaghar, Madhyapur Thimi, Bhaktapur</address></li>
+            <li><a href="https://maps.app.goo.gl/BxS12iwKQA46Q1Lx9" data-biz="maps" target="_blank" rel="noopener" data-i18n="visit.directions">Get directions</a></li>
+          </ul>
         </div>
-        <div class="footer__ticker" aria-hidden="true"><div class="ticker__track"><ul class="ticker__list"><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.1">Pain</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.2">Strength</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.3">Zumba</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.4">Training</span></li></ul><ul class="ticker__list"><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.1">Pain</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.2">Strength</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.3">Zumba</span></li><li class="ticker__item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><path d="M1.5 9h2.2v6H1.5zM4.6 6.2h3.1v11.6H4.6zM7.7 10.9h8.6v2.2H7.7zM16.3 6.2h3.1v11.6h-3.1zM20.3 9h2.2v6h-2.2z"/></g></svg><span data-i18n="mq.4">Training</span></li></ul></div></div>
-        <div class="footer__base"><p data-i18n="footer.rights">© 2026 Wave Fitness, Bhaktapur. All prices are MRP.</p><p data-i18n="footer.hours">Sunday – Friday, 5 am – 8 pm. Saturday closed.</p></div>
+        <div>
+          <h2 class="footer__title" data-i18n="hours.label">Opening hours</h2>
+          <p data-i18n="footer.hours">Sunday – Friday, 5 am – 8 pm. Saturday closed.</p>
+        </div>
       </div>
+      <div class="footer__base"><p data-i18n="footer.rights">© 2026 Wave Fitness, Bhaktapur. All prices are MRP.</p></div>
     </div>
   </footer>
 </body>

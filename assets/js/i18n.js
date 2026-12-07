@@ -1,7 +1,7 @@
 /* ==========================================================================
    Wave Fitness — site text in English and Nepali
    {curly} words are filled in by the site (prices, names, numbers).
-   <span class="hl">…</span> = lime words, <span class="dim">…</span> = grey words.
+   <span class="hl">…</span> = blue words, <span class="dim">…</span> = grey words.
    ========================================================================== */
 window.WAVE_STRINGS = {
   en: {
@@ -35,7 +35,7 @@ window.WAVE_STRINGS = {
     'spin.2': 'Sweat.',
     'spin.3': 'Grow.',
     'spin.text': 'All the equipment you need, coaches who guide every rep, and doors that open at 5 am, six days a week.',
-    'spin.alt': 'A black Wave Fitness dumbbell with lime rings, shown in 3D',
+    'spin.alt': 'A black Wave Fitness dumbbell with green rings, shown in 3D',
     'ticker.1': 'Gym floor',
     'ticker.2': 'Zumba hall',
     'ticker.3': 'Personal training',
@@ -70,11 +70,11 @@ window.WAVE_STRINGS = {
     'img.gym': 'Weight racks and benches on the gym floor',
 
     'guide.eyebrow': 'Coached by the best',
-    'guide.title': '<span class="hl">Professional guidance and</span> support for every <span class="dim">fitness goal</span>',
+    'guide.title': '<span class="hl">Every session</span> has a coach <span class="dim">on the floor</span>',
     'guide.text': 'Our coaches plan your training, correct your form and keep you showing up — whether you want to get fit or build muscle.',
     'guide.cta': 'Train with a coach',
     'team.eyebrow': 'Meet our coaches',
-    'team.title': '<span class="hl">Meet the team driving</span> your transformation',
+    'team.title': '<span class="hl">Meet</span> our <span class="dim">coaches</span>',
 
     'price.eyebrow': 'Membership',
     'price.title': '<span class="hl">Pick your plan,</span> start this <span class="dim">week</span>',
@@ -104,13 +104,12 @@ window.WAVE_STRINGS = {
     'day.0': 'Sunday', 'day.1': 'Monday', 'day.2': 'Tuesday', 'day.3': 'Wednesday',
     'day.4': 'Thursday', 'day.5': 'Friday', 'day.6': 'Saturday',
 
-    'mq.1': 'Pain',
-    'mq.2': 'Strength',
-    'mq.3': 'Zumba',
-    'mq.4': 'Training',
     'footer.hours': 'Sunday – Friday, 5 am – 8 pm. Saturday closed.',
     'footer.rights': '© {year} Wave Fitness, Bhaktapur. All prices are MRP.',
     'footer.nav': 'Footer',
+    'footer.pages': 'Pages',
+    'footer.about': 'A gym and Zumba hall in Gatthaghar, Bhaktapur, with coaches on the floor and a changing room.',
+    'hours.today': 'Today',
 
     'gym.hero.eyebrow': 'Membership plans',
     'gym.hero.title': '<span class="hl">Choose</span> your plan',
@@ -214,7 +213,7 @@ window.WAVE_STRINGS = {
     'spin.2': 'पसिना बगाउनुहोस्।',
     'spin.3': 'बलियो बन्नुहोस्।',
     'spin.text': 'चाहिने सबै उपकरण, हरेक रेपमा साथ दिने कोच, अनि हप्तामा छ दिन बिहान ५ बजेदेखि खुला ढोका।',
-    'spin.alt': 'लाइम रङका घेरा भएको कालो Wave Fitness डम्बेल, 3D मा',
+    'spin.alt': 'हरियो घेरा भएको कालो Wave Fitness डम्बेल, 3D मा',
     'ticker.1': 'जिम फ्लोर',
     'ticker.2': 'जुम्बा हल',
     'ticker.3': 'पर्सनल ट्रेनिङ',
@@ -249,11 +248,11 @@ window.WAVE_STRINGS = {
     'img.gym': 'जिम फ्लोरमा वेट र्‍याक र बेन्चहरू',
 
     'guide.eyebrow': 'उत्कृष्ट कोचको साथमा',
-    'guide.title': '<span class="hl">हरेक लक्ष्यका लागि</span> विज्ञ मार्गदर्शन र <span class="dim">साथ</span>',
+    'guide.title': '<span class="hl">हरेक सेसनमा</span> फ्लोरमै <span class="dim">कोच</span>',
     'guide.text': 'लक्ष्य फिटनेस होस् वा मसल, हाम्रा कोचले तपाईंको तालिम योजना बनाउँछन्, फर्म सुधार्छन् र तपाईंलाई नियमित बनाउँछन्।',
     'guide.cta': 'कोचसँग तालिम लिनुहोस्',
     'team.eyebrow': 'हाम्रा कोच',
-    'team.title': '<span class="hl">तपाईंको परिवर्तनका</span> साथीहरू',
+    'team.title': '<span class="hl">हाम्रा</span> <span class="dim">कोचहरू</span>',
 
     'price.eyebrow': 'सदस्यता',
     'price.title': '<span class="hl">प्लान छान्नुहोस्,</span> यही <span class="dim">हप्ता</span> सुरु गर्नुहोस्',
@@ -283,13 +282,12 @@ window.WAVE_STRINGS = {
     'day.0': 'आइतबार', 'day.1': 'सोमबार', 'day.2': 'मंगलबार', 'day.3': 'बुधबार',
     'day.4': 'बिहीबार', 'day.5': 'शुक्रबार', 'day.6': 'शनिबार',
 
-    'mq.1': 'पीडा',
-    'mq.2': 'शक्ति',
-    'mq.3': 'जुम्बा',
-    'mq.4': 'तालिम',
     'footer.hours': 'आइतबार – शुक्रबार, बिहान ५ – बेलुका ८। शनिबार बन्द।',
     'footer.rights': '© {year} Wave Fitness, भक्तपुर। सबै मूल्य MRP हुन्।',
     'footer.nav': 'फुटर मेनु',
+    'footer.pages': 'पृष्ठहरू',
+    'footer.about': 'गट्ठाघर, भक्तपुरमा जिम र जुम्बा हल — फ्लोरमै कोच र चेन्जिङ रुमसहित।',
+    'hours.today': 'आज',
 
     'gym.hero.eyebrow': 'सदस्यता प्लान',
     'gym.hero.title': '<span class="hl">आफ्नो प्लान</span> छान्नुहोस्',

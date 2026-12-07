@@ -207,7 +207,7 @@
       hero.addEventListener('pointerleave', () => { tx(0); ty(0); gx(0); gy(0); });
     }
 
-    // first visit: the loading-screen logo flies into the hero
+    // the loading-screen logo flies into the hero
     window.WAVE_MOTION = {
       leaveLoader(done) {
         const loader = $('.loader');
@@ -223,7 +223,7 @@
         const tl = g.timeline({ onComplete: () => { g.set(logo, { autoAlpha: 1 }); done(); } });
         tl.to($('.loader__bar', loader), { autoAlpha: 0, duration: 0.25 }, 0)
           .to(img, { x: b.left + b.width / 2 - (a.left + a.width / 2), y: b.top + b.height / 2 - (a.top + a.height / 2) - 14, scale: w / a.width, duration: 1.15, ease: 'expo.inOut' }, 0.05)
-          .to(loader, { backgroundColor: 'rgba(12,12,12,0)', duration: 0.7, ease: 'power2.inOut' }, 0.5)
+          .to(loader, { backgroundColor: 'rgba(255,255,255,0)', duration: 0.7, ease: 'power2.inOut' }, 0.5)
           .add(() => intro.play(), 0.55);
         return true;
       },
@@ -371,7 +371,7 @@
 
   /* ---------- tickers: speed up (and reverse) with the scroll ---------- */
   $$('.ticker__track').forEach((track) => {
-    const loop = g.to(track, { xPercent: -50, duration: track.closest('.footer__ticker') ? 30 : 38, ease: 'none', repeat: -1 });
+    const loop = g.to(track, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
     let dir = 1;
     ST.create({
       trigger: track, start: 'top bottom', end: 'bottom top',
